@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园智能语音助手</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; margin: 0;
+           background: linear-gradient(135deg, #1e3c72, #2a5298); color: #222; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 24px; }
+    h1 { color: #fff; text-align: center; font-weight: 600; }
+    .sub { color: #cdd9f0; text-align: center; margin-top: -8px; margin-bottom: 24px; }
+    .card { background: #fff; border-radius: 14px; padding: 20px; margin-bottom: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+    h2 { margin-top: 0; font-size: 18px; color: #1e3c72; }
+    .samples { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 8px 12px; border-radius: 20px; background: #eef2fb; cursor: pointer;
+            font-size: 13px; border: 1px solid #d7e0f5; transition: .15s; }
+    .chip:hover { background: #1e3c72; color: #fff; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input[type=file] { flex: 1; }
+    button { background: #1e3c72; color: #fff; border: none; padding: 10px 18px;
+             border-radius: 8px; cursor: pointer; font-size: 14px; }
+    button:hover { background: #16305c; }
+    button.ghost { background: #eef2fb; color: #1e3c72; }
+    .result { display: none; }
+    .kv { display: flex; gap: 10px; margin: 6px 0; }
+    .kv b { width: 90px; color: #1e3c72; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; }
+    .badge.local { background: #e6f4ea; color: #137333; }
+    .badge.llm { background: #fef0e6; color: #b45309; }
+    .resp { background: #f6f8fd; border-left: 4px solid #1e3c72; padding: 12px 14px;
+            border-radius: 6px; font-size: 15px; line-height: 1.6; }
+    .muted { color: #888; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>校园智能语音助手</h1>
+    <p class="sub">语音输入 → 语音识别 → 智能理解 → 结果反馈</p>
+
+    <div class="card">
+      <h2>① 选择示例语音</h2>
+      <div class="samples">
+        {% for ex in examples %}
+          <span class="chip" data-path="{{ ex }}">{{ ex.split('/')[-2] }} / {{ ex.split('/')[-1] }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>② 或上传你自己的 wav</h2>
+      <div class="row">
+        <input type="file" id="file" accept=".wav">
+        <button id="run">识别并回复</button>
+        <button id="reset" class="ghost">清空对话记忆</button>
+      </div>
+      <p class="muted" id="picked"></p>
+    </div>
+
+    <div class="card result" id="result">
+      <h2>③ 助手结果</h2>
+      <div class="kv"><b>识别意图</b><span id="intent"></span></div>
+      <div class="kv"><b>置信度</b><span id="conf"></span></div>
+      <div class="kv"><b>处理路由</b><span id="route"></span></div>
+      <div class="kv"><b>响应耗时</b><span id="latency"></span></div>
+      <div class="kv" style="flex-direction:column"><b>助手回复</b>
+        <div class="resp" id="resp"></div></div>
+    </div>
+  </div>
+
+<script>
+let selectedSample = null;
+document.querySelectorAll('.chip').forEach(c => {
+  c.onclick = () => {
+    selectedSample = c.dataset.path;
+    document.getElementById('picked').textContent = '已选择示例: ' + selectedSample;
+    document.getElementById('file').value = '';
+  };
+});
+
+async function run() {
+  const fd = new FormData();
+  const fileInput = document.getElementById('file');
+  if (fileInput.files.length > 0) {
+    fd.append('file', fileInput.files[0]);
+  } else if (selectedSample) {
+    fd.append('sample', selectedSample);
+  } else {
+    alert('请先选择示例语音或上传 wav 文件');
+    return;
+  }
+  const res = await fetch('/recognize', { method: 'POST', body: fd });
+  const data = await res.json();
+  if (data.error) { alert(data.error); return; }
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('intent').textContent = data.intent_label + ' (' + data.intent + ')';
+  document.getElementById('conf').textContent = data.confidence;
+  document.getElementById('route').innerHTML =
+    '<span class="badge ' + data.route + '">' + data.route + '</span>';
+  document.getElementById('latency').textContent = data.latency_ms + ' ms';
+  document.getElementById('resp').textContent = data.response;
+}
+
+document.getElementById('run').onclick = run;
+document.getElementById('reset').onclick = async () => {
+  await fetch('/reset', { method: 'POST' });
+  alert('对话上下文已清空');
+};
+</script>
+</body>
+</html>
