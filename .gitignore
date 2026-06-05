@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Data & model artifacts (generated locally)
+data/raw/
+data/processed/
+outputs/checkpoints/
+outputs/figures/
+outputs/*.json
+*.wav
+*.pth
+*.pt
+
+# Keep dataset/figure directories tracked but empty
+!data/.gitkeep
+!outputs/.gitkeep
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets
+.env
+*.env.secrets

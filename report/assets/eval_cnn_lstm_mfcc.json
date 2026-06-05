@@ -1,0 +1,85 @@
+{
+  "summary": {
+    "tag": "cnn_lstm_mfcc",
+    "test_accuracy": 0.95,
+    "avg_latency_ms": 8.532169141939708,
+    "n_test": 60,
+    "confusion_matrix_png": "/home/ubuntu/repos/campus-voice-assistant/outputs/figures/confusion_cnn_lstm_mfcc.png",
+    "macro_f1": 0.9489310689310688
+  },
+  "report": {
+    "open_weather": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.9090909090909091,
+      "support": 6.0
+    },
+    "query_schedule": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "play_music": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "open_lab_homepage": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "query_library": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1-score": 0.8571428571428571,
+      "support": 6.0
+    },
+    "close_system": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 6.0
+    },
+    "intro_university": {
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1-score": 0.9230769230769231,
+      "support": 6.0
+    },
+    "ai_question": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "exercise_advice": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "encourage": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "accuracy": 0.95,
+    "macro avg": {
+      "precision": 0.9607142857142857,
+      "recall": 0.95,
+      "f1-score": 0.9489310689310688,
+      "support": 60.0
+    },
+    "weighted avg": {
+      "precision": 0.9607142857142856,
+      "recall": 0.95,
+      "f1-score": 0.9489310689310689,
+      "support": 60.0
+    }
+  }
+}

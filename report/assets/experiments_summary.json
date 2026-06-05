@@ -1,0 +1,50 @@
+[
+  {
+    "tag": "transformer_mfcc",
+    "test_accuracy": 0.9666666666666667,
+    "avg_latency_ms": 4.173304885625839,
+    "n_test": 60,
+    "confusion_matrix_png": "/home/ubuntu/repos/campus-voice-assistant/outputs/figures/confusion_transformer_mfcc.png",
+    "macro_f1": 0.9664335664335665
+  },
+  {
+    "tag": "lstm_mfcc",
+    "test_accuracy": 0.95,
+    "avg_latency_ms": 4.462892987898417,
+    "n_test": 60,
+    "confusion_matrix_png": "/home/ubuntu/repos/campus-voice-assistant/outputs/figures/confusion_lstm_mfcc.png",
+    "macro_f1": 0.9489310689310688
+  },
+  {
+    "tag": "cnn_lstm_logmel",
+    "test_accuracy": 0.95,
+    "avg_latency_ms": 4.2325843657766065,
+    "n_test": 60,
+    "confusion_matrix_png": "/home/ubuntu/repos/campus-voice-assistant/outputs/figures/confusion_cnn_lstm_logmel.png",
+    "macro_f1": 0.9507492507492505
+  },
+  {
+    "tag": "cnn_lstm_mfcc",
+    "test_accuracy": 0.9333333333333333,
+    "avg_latency_ms": 7.6335402471678595,
+    "n_test": 60,
+    "confusion_matrix_png": "/home/ubuntu/repos/campus-voice-assistant/outputs/figures/confusion_cnn_lstm_mfcc.png",
+    "macro_f1": 0.9322644022644022
+  },
+  {
+    "tag": "cnn_lstm_mel",
+    "test_accuracy": 0.9333333333333333,
+    "avg_latency_ms": 4.125431712184634,
+    "n_test": 60,
+    "confusion_matrix_png": "/home/ubuntu/repos/campus-voice-assistant/outputs/figures/confusion_cnn_lstm_mel.png",
+    "macro_f1": 0.926923076923077
+  },
+  {
+    "tag": "cnn_mfcc",
+    "test_accuracy": 0.38333333333333336,
+    "avg_latency_ms": 6.206053708280836,
+    "n_test": 60,
+    "confusion_matrix_png": "/home/ubuntu/repos/campus-voice-assistant/outputs/figures/confusion_cnn_mfcc.png",
+    "macro_f1": 0.3648519539568133
+  }
+]
